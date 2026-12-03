@@ -453,6 +453,14 @@
             transform: scale(0.96);
         }
 
+        .button-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: inherit;
+        }
+
         .button-icon {
             width: 154px;
             height: 154px;
@@ -525,6 +533,7 @@
             max-width: 1408px;
             border-radius: 64px;
             padding: 77px;
+            position: relative;
             box-shadow: 0 26px 80px rgba(0, 0, 0, 0.08);
             max-height: 85vh;
             overflow-y: auto;
@@ -594,6 +603,98 @@
         .list-text-sub {
             font-size: 38px;
             color: var(--text-secondary);
+        }
+
+        /* ===== 网盘不限速教程弹窗 ===== */
+        .modal-x {
+            position: absolute;
+            top: 45px;
+            right: 45px;
+            width: 102px;
+            height: 102px;
+            border: 0;
+            background: transparent;
+            color: var(--text-tertiary);
+            font-size: 54px;
+            line-height: 1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s var(--ease-spring);
+        }
+
+        .modal-x:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .netdisk-title {
+            text-align: left;
+            margin-bottom: 19px;
+        }
+
+        .modal-sub {
+            font-size: 42px;
+            color: var(--text-secondary);
+            margin-bottom: 51px;
+        }
+
+        .netdisk-list .ios-list-item {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 45px;
+            margin-bottom: 26px;
+            padding: 38px 45px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .netdisk-list .ios-list-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .netdisk-list .list-icon {
+            width: 128px;
+            height: 128px;
+            border-radius: 35px;
+            font-size: 54px;
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 19px;
+        }
+
+        .netdisk-list .list-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .netdisk-arrow {
+            margin-left: auto;
+            font-size: 42px;
+            color: var(--text-tertiary);
+        }
+
+        .netdisk-main {
+            margin-top: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 26px;
+            height: 154px;
+            border-radius: 45px;
+            background: #111;
+            color: #fff;
+            font-size: 45px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s var(--ease-spring);
+        }
+
+        .netdisk-main:active {
+            transform: scale(0.98);
         }
 
         /* ===== 免责声明 ===== */
@@ -1083,23 +1184,62 @@
     <div class="modal-overlay" id="huangYouModal" onclick="closeHuangYouModal(event)" role="dialog" aria-modal="true">
         <div class="modal-content">
             <div class="modal-header-title">Tsinho黄油站</div>
-            <div class="modal-tip">本 APP 的桌面模式会把普通网页整体缩小，而这个站点没有做适配，直接在 APP 里打开内容会显得很小。建议先复制链接，用手机浏览器打开；也可以选择仍然访问。</div>
+            <div class="modal-tip">本 APP 的桌面模式会把普通网页整体缩小，而这个站点没有做适配，直接在 APP 里打开内容会显得很小。建议用手机浏览器打开网站，或直接下载客户端。</div>
             <div class="ios-list">
-                <div class="ios-list-item" onclick="copyText('https://tkporl.github.io/mrhyfx/','Tsinho黄油站链接')" role="button">
-                    <div class="list-icon blue"><i class="fas fa-copy"></i></div>
+                <div class="ios-list-item" onclick="go('https://tkporl.github.io/mrhyfx/')" role="button">
+                    <div class="list-icon" style="background:linear-gradient(135deg,#FF8A3D,#FFB25E)"><i class="fas fa-globe"></i></div>
                     <div>
-                        <div class="list-text-main">复制链接</div>
-                        <div class="list-text-sub">推荐 · 用手机浏览器打开</div>
+                        <div class="list-text-main">访问网站</div>
+                        <div class="list-text-sub">在浏览器中打开黄油站</div>
                     </div>
                 </div>
-                <div class="ios-list-item" onclick="go('https://tkporl.github.io/mrhyfx/')" role="button">
-                    <div class="list-icon orange"><i class="fas fa-external-link-alt"></i></div>
+                <div class="ios-list-item" onclick="go('https://pan.baidu.com/s/1-zucttPhvO8-QmK_scDPgA?pwd=839m')" role="button">
+                    <div class="list-icon" style="background:linear-gradient(135deg,#2FB344,#5BD17A)"><i class="fas fa-mobile-screen"></i></div>
                     <div>
-                        <div class="list-text-main">仍然访问</div>
-                        <div class="list-text-sub">在 APP 内打开（内容会偏小）</div>
+                        <div class="list-text-main">下载 APP</div>
+                        <div class="list-text-sub">Tsinho 游戏库客户端 · 提取码 839m</div>
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="netdiskModal" onclick="closeNetdiskModal(event)" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <button class="modal-x" onclick="closeModalById('netdiskModal')" aria-label="关闭"><i class="fas fa-xmark"></i></button>
+            <div class="modal-header-title netdisk-title">网盘不限速教程</div>
+            <div class="modal-sub">选择你正在用的网盘，进入对应教程</div>
+            <div class="ios-list netdisk-list">
+                <a class="ios-list-item" href="https://pan.baidu.com/s/1OyxyEx7iR5nAAsK9FrYSIw?pwd=839m" target="_blank" rel="noopener noreferrer">
+                    <div class="list-icon"><img src="assets/netdisk/baidu.ico" alt="百度网盘"></div>
+                    <div><div class="list-text-main">百度网盘</div></div>
+                    <i class="fas fa-arrow-right netdisk-arrow"></i>
+                </a>
+                <a class="ios-list-item" href="https://pan.baidu.com/s/1kFXBX9W64RRLfrFaLXfrnw?pwd=839m" target="_blank" rel="noopener noreferrer">
+                    <div class="list-icon"><img src="assets/netdisk/quark.ico" alt="夸克网盘"></div>
+                    <div><div class="list-text-main">夸克网盘</div></div>
+                    <i class="fas fa-arrow-right netdisk-arrow"></i>
+                </a>
+                <a class="ios-list-item" href="https://pan.baidu.com/s/1tMTLLIhqw1at78MqnWhErg?pwd=839m" target="_blank" rel="noopener noreferrer">
+                    <div class="list-icon"><img src="assets/netdisk/uc.png" alt="UC网盘"></div>
+                    <div><div class="list-text-main">UC 网盘</div></div>
+                    <i class="fas fa-arrow-right netdisk-arrow"></i>
+                </a>
+                <a class="ios-list-item" href="https://pan.baidu.com/s/1Mc223gqv4Li__7fQ3d7Xqw?pwd=839m" target="_blank" rel="noopener noreferrer">
+                    <div class="list-icon"><img src="assets/netdisk/xunlei.ico" alt="迅雷网盘"></div>
+                    <div><div class="list-text-main">迅雷网盘</div></div>
+                    <i class="fas fa-arrow-right netdisk-arrow"></i>
+                </a>
+                <a class="ios-list-item" href="https://pan.baidu.com/s/1SwN2i19kNfsrIQfV6KmLZA?pwd=839m" target="_blank" rel="noopener noreferrer">
+                    <div class="list-icon"><img src="assets/netdisk/123.ico" alt="123网盘"></div>
+                    <div><div class="list-text-main">123 网盘</div></div>
+                    <i class="fas fa-arrow-right netdisk-arrow"></i>
+                </a>
+            </div>
+            <a class="netdisk-main" href="https://pan.baidu.com/s/1kAmysjWqyDYPw-hTrxWaHA?pwd=839m" target="_blank" rel="noopener noreferrer">
+                <i class="fas fa-download"></i>
+                <span>直接下载工具（提取码 839m）</span>
+            </a>
         </div>
     </div>
 
@@ -1135,7 +1275,7 @@
     // ===== 首页按钮数据（来自 index1.html 导航站）
         const gridData = [
         { title: "资源库", items: [
-            { name: "Tsinho黄油站", tag: "自建站点", icon: "fa-gamepad", color: "orange", type: "modal", action: "openHuangYouModal" },
+            { name: "Tsinho黄油站", tag: "自建站点", img: "assets/huangyou-logo.jpg", color: "orange", type: "modal", action: "openHuangYouModal" },
             { name: "看片软件", tag: "影视点播", icon: "fa-video", color: "green", type: "link", url: "https://yun.139.com/shareweb/#/w/i/2sNZXpjCvuYya" },
             { name: "实用软件", tag: "精品破解", icon: "fa-laptop-code", color: "green", type: "link", url: "https://yun.139.com/shareweb/#/w/i/2sNZYCq0tErl5" },
             { name: "VPN", tag: "网络加速", icon: "fa-globe-americas", color: "dark-blue", type: "link", url: "https://yun.139.com/shareweb/#/w/i/2sNZYCq0tEPqe" },
@@ -1145,16 +1285,13 @@
             { name: "节点搭建教程", tag: "免费", icon: "fa-server", color: "cyan", type: "link", url: "https://yun.139.com/shareweb/#/w/i/2uh93dUP2tWw5" }
         ]},
         { title: "网盘提速", items: [
-            { name: "网盘工具", tag: "必备增强", icon: "fa-wrench", color: "orange", type: "link", url: "https://yun.139.com/shareweb/#/w/i/2sNZXyki8UVu8" },
-            { name: "百度解析站", tag: "高速直链", icon: "fa-link", color: "red", type: "modal", action: "openModal" },
-            { name: "网盘教程", tag: "避坑指南", icon: "fa-book", color: "green", type: "link", url: "https://yun.139.com/shareweb/#/w/i/2sNZXpjCsUd2v" },
-            { name: "各大网盘帮下载", tag: "帮下载", icon: "fa-download", color: "purple", type: "link", url: "https://yun.139.com/shareweb/#/w/i/2sNZXpjCvuw2l" }
+            { name: "网盘不限速工具合集", tag: "解析提速", icon: "fa-wrench", color: "orange", type: "link", url: "https://pan.baidu.com/s/1kAmysjWqyDYPw-hTrxWaHA?pwd=839m" },
+            { name: "网盘不限速教程", tag: "五家网盘", icon: "fa-book", color: "green", type: "modal", action: "openNetdiskModal" }
         ]},
         { title: "其他", items: [
             { name: "豆包去水印", tag: "无水印提取", icon: "fa-image", color: "blue", type: "link", url: "豆包-Tsinho去水印版.html" },
             { name: "随机身份证", tag: "生成器", icon: "fa-id-card", color: "orange", type: "link", url: "身份证随机提供器.html" },
-            { name: "语音生成器", tag: "语音合成", icon: "fa-microphone", color: "green", type: "link", url: "Tsinho语音生成器.html" },
-            { name: "AI对话", tag: "测试版", icon: "fa-robot", color: "purple", type: "link", url: "index_winte1.html" }
+            { name: "语音生成器", tag: "语音合成", icon: "fa-microphone", color: "green", type: "link", url: "Tsinho语音生成器.html" }
         ]}
     ];
 
@@ -1168,14 +1305,10 @@
         { name: "影音娱乐", url: "https://yun.139.com/shareweb/#/w/i/2sNZXSmDnDp67" },
         { name: "大小型游戏", url: "https://yun.139.com/shareweb/#/w/i/2sNZZesFZFmhv" },
         { name: "节点搭建教程", url: "https://yun.139.com/shareweb/#/w/i/2uh93dUP2tWw5" },
-        { name: "网盘工具", url: "https://yun.139.com/shareweb/#/w/i/2sNZXyki8UVu8" },
-        { name: "百度解析站", url: "https://analysis.icy6.cn" },
-        { name: "网盘教程", url: "https://yun.139.com/shareweb/#/w/i/2sNZXpjCsUd2v" },
-        { name: "各大网盘帮下载", url: "https://yun.139.com/shareweb/#/w/i/2sNZXpjCvuw2l" },
+        { name: "网盘不限速工具合集", url: "https://pan.baidu.com/s/1kAmysjWqyDYPw-hTrxWaHA?pwd=839m" },
         { name: "豆包去水印", url: "豆包-Tsinho去水印版.html" },
         { name: "随机身份证", url: "身份证随机提供器.html" },
-        { name: "语音生成器", url: "Tsinho语音生成器.html" },
-        { name: "AI对话", url: "index_winte1.html" }
+        { name: "语音生成器", url: "Tsinho语音生成器.html" }
     ];
 
     // ===== 页面导航
@@ -1205,7 +1338,7 @@
                         : `onclick="go('${item.url}')" role="button" tabindex="0"`;
                     return `
                     <div class="big-button" ${clickAttr} style="animation-delay:${idx * 0.04}s">
-                        <div class="button-icon ${item.color}"><i class="fas ${item.icon}"></i></div>
+                        <div class="button-icon ${item.color}">${item.img ? `<img src="${item.img}" alt="">` : `<i class="fas ${item.icon}"></i>`}</div>
                         <div class="button-name">${item.name}</div>
                         <div class="button-tag">${item.tag}</div>
                     </div>
@@ -1323,6 +1456,8 @@
     }
     function openQQGroupModal(event) { openModalGeneric('qqGroupModal', event ? event.currentTarget : null); }
     function openHuangYouModal(event) { openModalGeneric('huangYouModal', event ? event.currentTarget : null); }
+    function openNetdiskModal(event) { openModalGeneric('netdiskModal', event ? event.currentTarget : null); }
+    function closeNetdiskModal(e) { if (e.target.id === 'netdiskModal') closeModalById('netdiskModal'); }
 
     // ===== 复制功能
     function copyContact(type) {
